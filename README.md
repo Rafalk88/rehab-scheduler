@@ -1,5 +1,5 @@
 # Rehab Scheduler – appointment system for outpatient rehabilitation
-![Control panel - registration form,slot suggestions and room utilisation](docs/start-panel.png)
+![Control panel - registration form,slot suggestions and room utilisation](./start-panel.png)
 
 > **Status:** active development · current version **1.6.1** · private project · source code and data are not published
 
