@@ -1,7 +1,7 @@
 # Rehab Scheduler – appointment system for outpatient rehabilitation
 ![Control panel - registration form,slot suggestions and room utilisation](./start-panel-1.9.1.png)
 
-> **Status:** active development · current version **1.9.1** · private project · source code and data are not published
+> **Status:** active development · current version **1.10.6** · private project · source code and data are not published
 
 A tool for centralised patient registration in an outpatient rehabilitation department.
 It replaces separate paper logbooks kept by each treatment room with a single point of registration:
@@ -29,21 +29,32 @@ An Excel workbook with VBA macros, **generated from Python code** (openpyxl) and
 | Area | What it does |
 | --- | --- |
 | Registration | One form; suggests only time slots that are free for the whole 10-day treatment cycle |
-| Finding a date | Finds the 3 nearest treatment cycles with space in every required room, on demand |
+| Finding a date | Finds the 3 nearest treatment cycles with space in every required room, on demand – also when rescheduling |
 | Scheduling | Star schema: a fact table of sessions (patient × room × day) plus dimensions (rooms, procedures, cycles, calendar) |
 | Business rules | NFZ billing products, procedure pairing, capacity limits, staff shift rotation, therapist working days |
 | Consultations | Physiotherapy consultations before treatments are prescribed, with room capacity reserved in advance |
 | Attendance | Patient statuses (waiting → awaiting decision → in progress / no-show → completed), cycle-start settlement sheet |
 | Changes | Schedule exceptions, cancellations, room blocks (leave, equipment failure) with a call list of affected patients |
 | Documents | Automatically filled A5/A4 printouts for patients, staff and referring physicians |
-| Archive | Moves settled cycles to an archive with their final status, with an automatic backup |
-| Safeguards | Sheet protection, "who and when" audit trail, overlap warnings, synthetic data only outside the production environment |
+| Archive | Moves settled cycles to an archive with their final status; records older than 12 months go to password-protected yearly files |
+| Calendar | Public holidays calculated automatically, clinic days off, room hours per weekday, cycle numbering by year (2027/01) |
+| Backups | Automatic copies on open, every 30 minutes when changed and on close, with rotation |
+| Guidebook | Built-in user guide: 21 chapters, goal → steps → expected result, clickable contents, printable with version and page numbers |
+| Safeguards | Sheet protection, "who and when" audit trail, overlap warnings, workbook/macro version check, synthetic data only outside the production environment |
 
 ## Scale (December 2026)
 
-- 23 worksheets, ~430k formulas, ~1,900 lines of VBA
+- 24 worksheets, ~510k formulas, ~2,150 lines of VBA, capacity of 1,200 active patient records
 - 8 treatment rooms + physiotherapy consultations, a catalogue of 65 ICD-9 procedures mapped to billing products
 - ~1,700–1,900 referrals per year (1,881 in 2025)
+
+## How the project is run
+
+- **Backlog in GitHub Issues** – every idea or bug goes into an issue first (labels: `bug`, `enhancement`, `cosmetic`, `documentation`, `later`), grouped into milestones per release.
+- **Refinement before building** – issues are reviewed, merged or closed before a release is planned; requirements and open questions are written down in the issue.
+- **Release rhythm** – bugs are fixed immediately (patch), cosmetic changes are batched, each new feature gets its own minor version.
+- **Definition of done** – tested in daily work, changelog entry, guidebook updated, version number in the file name, the workbook and the macros.
+- **Domain rules with a legal basis** – scheduling rules are checked against the Polish act on publicly funded health care services and NFZ guidance, and kept as written rules approved by the head of department.
 
 ## Tech stack
 
@@ -56,18 +67,27 @@ Next stage: an analytical model in **Power BI / Power Query** on synthetic data
 
 Version numbers are preliminary and may shift as priorities change.
 
-### 1.10.0 – Multi-year operation
-- [ ] Public holidays calculated automatically, plus a manual list for clinic-specific days off
-- [ ] Calendar moves forward one year with a single button
-- [ ] Cycle numbering by year (e.g. 2027/01)
-- [ ] Rolling 12-month archive in the workbook, older years exported to yearly archive files
-- [ ] Capacity raised to 1,200 active records, with warnings when limits are approached
-- [ ] Reminder to archive after each cycle ends
-- [ ] Automatic backups: on open, every 30 minutes when changed, on close (rotation: 16 recent + 14 daily)
-- [ ] Red warning when the workbook is opened with macros disabled
-- [ ] Room opening hours per weekday
+### 1.10.7 – Patient slip polish
+- [ ] Official logo file, spacing and centring of the header, tax ID
+- [ ] Guidebook: starting mid-cycle
+
+### 1.11.0 – Patients under an assigned physiotherapist
+- [ ] "Outside schedule" registration with an assigned physiotherapist and first-visit time
+- [ ] Ten treatment dates generated from the start date, editable; no room slots or limits used
+- [ ] Physiotherapist's daily list; shown on room lists as "outside schedule"; counted in statistics
+
+### 1.12.0 – Waiting list and scheduling rules
+- [ ] Patient category: entitled to out-of-order care / urgent / stable
+- [ ] Entitled patients: earliest cycle where all hard-limit treatments fit; soft-limit rooms may be exceeded
+- [ ] Capacity reserved for urgent patients, released gradually before the cycle start
+- [ ] Filling freed places: call list of candidates within the legal window (7th–30th day), category order, fit check
+- [ ] Indicators: days from registration to start per category, reserve usage, urgent vs. stable first free date
+- [ ] Limits per cycle based on staff availability (holiday season)
+- [ ] Parameters set from an analysis of 12–24 months of waiting-list and capacity data
 
 ### 2.0.0 – Production release
+- [ ] Written scheduling rules approved by the head of department, legal status verified
+- [ ] Read-only access for treatment rooms (desktop shortcut, no backups from read-only sessions, "data as of" stamp)
 - [ ] Data migration from a previous workbook version with one button
 - [ ] Clean production version without test data
 - [ ] Final settings: real room limits, staff breaks, procedure catalogue review
@@ -79,7 +99,8 @@ Version numbers are preliminary and may shift as priorities change.
 ### Later
 - [ ] Rebuild of the session fact table if further performance gains are needed
 - [ ] Separate statistics workbook (Power Query, read-only) – utilisation, no-shows, seasonality
-- [ ] Analytical model in Power BI on synthetic data
+- [ ] Analytical model in Power BI on synthetic data – waiting times by category, capacity vs. staff, reserve simulation;
+      deliberately built from several sources (waiting-list export, workbook archive, staff schedule, monthly statistics)
 
 ### Done
 - [x] 1.0–1.3 – Registration, scheduling, NFZ billing rules, printouts, control panel, search, archive
@@ -89,11 +110,42 @@ Version numbers are preliminary and may shift as priorities change.
 - [x] 1.7 – Attendance and cycle settlement
 - [x] 1.8 – Finding the nearest free treatment cycle
 - [x] 1.9 – Calculation performance
+- [x] 1.10 – Multi-year operation
 
 ## Changelog
 
 Versioning follows [Semantic Versioning](https://semver.org): MAJOR – breaking changes to the workbook structure,
 MINOR – new features or substantial internal improvements, PATCH – fixes and small adjustments.
+
+### 1.10.6 – 2026-12-15
+- **Changed:** patient slip header simplified – logo and institution name, then department name, address and registration numbers centred, with clear spacing
+- **Changed:** printed guidebook font reduced to 10 pt (headings scaled accordingly) – 8 A4 pages
+
+### 1.10.5 – 2026-12-15
+- **Changed:** patient slip header follows the institution's official letterhead layout (logo and institution name, department details left-aligned) – it is an external document
+
+### 1.10.4 – 2026-12-15
+- **Changed:** printed guidebook – larger font (12 pt), page layout fitted to A4 portrait, footer with version number and page numbers ("Page 2 / 12")
+
+### 1.10.3 – 2026-12-15
+- **Changed:** "Find a date" also works when editing a record (rescheduling) – it searches only cycles after the patient's current start date
+- **Changed:** guidebook – new chapter on rescheduling at the patient's request
+
+### 1.10.2 – 2026-12-15
+- **Fixed:** macro compile error in the per-weekday room hours check (a variable name clashed with a VBA keyword); build now checks variable names against VBA keywords
+
+### 1.10.1 – 2026-12-15
+- **Changed:** built-in user guide rewritten as a guidebook – 20 chapters covering every feature step by step (goal → steps → expected result → notes), with a clickable table of contents, status glossary and troubleshooting table
+
+### 1.10.0 – 2026-12-15
+- **Added:** public holidays 2026–2040 calculated automatically (including Christmas Eve), plus a list of clinic-specific days off – both shift cycle end dates
+- **Added:** cycle numbering by year (2027/01, 2027/02…) and a button that moves the cycle list forward once a year, keeping massage shift rotation and manually changed dates
+- **Added:** room opening hours per weekday (e.g. shorter Thursdays); slot proposals and date search skip slots outside those hours
+- **Added:** automatic backups – on open, every 30 minutes when changed, on close (16 recent + 14 daily copies)
+- **Added:** archive records older than 12 months move to password-protected yearly files (Archiwum_YYYY.xlsx)
+- **Added:** reminders on the control panel – a cycle has ended since the last archiving; active records approaching the capacity limit
+- **Added:** red warning when the date in the workbook is stale (macros disabled or the file left open overnight)
+- **Changed:** capacity raised from 1,000 to 1,200 active patient records
 
 ### 1.9.1 – 2026-12-14
 - **Added:** version number on the control panel, with a warning when the pasted macros are a different version than the workbook
