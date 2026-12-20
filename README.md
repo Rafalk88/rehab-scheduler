@@ -67,18 +67,30 @@ Next stage: an analytical model in **Power BI / Power Query** on synthetic data
 
 Version numbers are preliminary and may shift as priorities change.
 
-### 1.10.10 – Fixes after a week of measurements
-- [ ] Slot proposals recalculated once after all procedure codes are entered (before/after measured)
-
-### 1.11.0 – Patients under an assigned physiotherapist
-- [ ] "Outside schedule" registration with an assigned physiotherapist and first-visit time
-- [ ] Ten treatment dates generated from the start date, editable; no room slots or limits used
-- [ ] Physiotherapist's daily list; shown on room lists as "outside schedule"; counted in statistics
-- [ ] Notifications on the control panel (automatic and manual reminders, snooze / done)
-- [ ] Cover for an absent therapist – patients split evenly, printout per covering person
+### 1.10.10 – Last 1.x release before the rebuild
+Small changes that do not affect the measurements; then a week of performance measurements in daily work as the baseline for 2.0.0.
+- [ ] Cancel and Edit buttons moved under "Save patient"
 - [ ] List of patients for the final physiotherapy visit
 
-### 1.12.0 – Waiting list and scheduling rules
+### 2.0.0 – New architecture and production release
+Rolled out in three measured steps, so the effect of each step is visible in the performance log.
+- [ ] Step 1 – data file separated from the registration application; safe writes, data schema version
+- [ ] Step 2 – occupancy table updated incrementally instead of the session fact table; slot proposals computed in memory once
+- [ ] Step 3 – read-only applications for treatment rooms and the head of department; reprint of the care card
+- [ ] Folder structure and release package; one-time migration from the 1.x workbook
+- [ ] Written scheduling rules approved by the head of department, legal status verified
+- [ ] Clean production version without test data or test patients
+- [ ] Final settings: real room limits, staff breaks, procedure catalogue review
+- [ ] Authorship and version footer, VBA project protection
+- [ ] Approval by IT and the data protection officer before going live with real data
+
+### 2.1.0 – Features on the new architecture
+- [ ] Patients under an assigned physiotherapist (outside the schedule), registered in the hospital system on the day
+- [ ] Notifications on the control panel (automatic and manual reminders, snooze / done)
+- [ ] Cover for an absent therapist – patients split evenly, printout per covering person
+- [ ] Attendance table with signature fields on the patient slip
+
+### 2.2.0 – Waiting list and scheduling rules
 - [ ] Patient category: entitled to out-of-order care / urgent / stable
 - [ ] Entitled patients: earliest cycle where all hard-limit treatments fit; soft-limit rooms may be exceeded
 - [ ] Capacity reserved for urgent patients, released gradually before the cycle start
@@ -86,17 +98,6 @@ Version numbers are preliminary and may shift as priorities change.
 - [ ] Indicators: days from registration to start per category, reserve usage, urgent vs. stable first free date
 - [ ] Limits per cycle based on staff availability (holiday season)
 - [ ] Parameters set from an analysis of 12–24 months of waiting-list and capacity data
-
-### 2.0.0 – Production release
-- [ ] Written scheduling rules approved by the head of department, legal status verified
-- [ ] Read-only access for treatment rooms (desktop shortcut, no backups from read-only sessions, "data as of" stamp)
-- [ ] Data migration from a previous workbook version with one button
-- [ ] Clean production version without test data
-- [ ] Final settings: real room limits, staff breaks, procedure catalogue review
-- [ ] Patient information text on the appointment slip
-- [ ] Authorship and version footer, change log of settings, VBA project protection
-- [ ] Staff schedule summary for approval
-- [ ] Approval by IT and the data protection officer before going live with real data
 
 ### Later
 - [ ] Rebuild of the session fact table if further performance gains are needed

@@ -38,5 +38,6 @@ Excel/VBA tool for scheduling outpatient rehabilitation treatments (registration
 
 ## Direction (see issues)
 
-- 1.10.7 – measurements only (#18). 1.10.8 – fixes and cosmetics.
-- 2.0.0 – data file + role-based applications (#29), occupancy table instead of the Plan sheet (#17), read-only access (#14). Features from 1.11.0/1.12.0 are built on the new architecture.
+- 1.10.10 – last 1.x release: only changes that do not affect measurements; then a week of measurements in daily work as the baseline.
+- 2.0.0 – new architecture in three measured steps: (1) data file + registration app (#29), (2) occupancy table instead of the Plan sheet (#17, also solves #20), (3) read-only apps (#14, #32); folder structure and one-time migration (#33).
+- Features (2.1.0, 2.2.0) are built only on the new architecture, so nothing is built twice. Ideas arrive when someone has them – they go into issues and are scheduled by value and dependencies, not in the order they came in.
