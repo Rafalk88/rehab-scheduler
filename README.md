@@ -50,9 +50,11 @@ An Excel workbook with VBA macros, **generated from Python code** (openpyxl) and
 
 ## How the project is run
 
-- **Backlog in GitHub Issues** – every idea or bug goes into an issue first (labels: `bug`, `enhancement`, `cosmetic`, `documentation`, `later`), grouped into milestones per release.
+- **Backlog in GitHub Issues** – every idea or bug goes into an issue first (labels: `bug`, `enhancement`, `cosmetic`, `documentation`, `later`, `procedure` for work rules without code), grouped into milestones per release; procedures have their own `Work organisation` milestone.
+- **Scheduling by value, not by arrival** – ideas come when someone has them; they are planned by value and dependencies, and features that would have to be rebuilt are postponed until the new architecture is in place.
 - **Refinement before building** – issues are reviewed, merged or closed before a release is planned; requirements and open questions are written down in the issue.
-- **Release rhythm** – bugs are fixed immediately (patch), cosmetic changes are batched, each new feature gets its own minor version.
+- **Release rhythm** – bugs are fixed immediately (patch), cosmetic changes are batched, each new feature gets its own minor version. Small fixes found while testing a delivered version get a fourth number (e.g. 1.10.7.1–1.10.7.3) and one changelog entry once the version is accepted.
+- **Measure before and after** – performance changes are made only with a baseline from the built-in performance log and a measurement after the change; larger changes are rolled out in steps, each measured separately.
 - **Definition of done** – tested in daily work, changelog entry, guidebook updated, version number in the file name, the workbook and the macros.
 - **Domain rules with a legal basis** – scheduling rules are checked against the Polish act on publicly funded health care services and NFZ guidance, and kept as written rules approved by the head of department.
 - **AI-assisted development** – code, analyses and documentation are built with Claude (Anthropic) via the GitHub integration. Requirements, domain rules, decisions, testing in daily work and acceptance of every release are done by the author; every change to this repository is approved by the author first.
