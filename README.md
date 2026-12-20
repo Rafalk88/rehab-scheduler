@@ -55,6 +55,7 @@ An Excel workbook with VBA macros, **generated from Python code** (openpyxl) and
 - **Release rhythm** – bugs are fixed immediately (patch), cosmetic changes are batched, each new feature gets its own minor version.
 - **Definition of done** – tested in daily work, changelog entry, guidebook updated, version number in the file name, the workbook and the macros.
 - **Domain rules with a legal basis** – scheduling rules are checked against the Polish act on publicly funded health care services and NFZ guidance, and kept as written rules approved by the head of department.
+- **AI-assisted development** – code, analyses and documentation are built with Claude (Anthropic) via the GitHub integration. Requirements, domain rules, decisions, testing in daily work and acceptance of every release are done by the author; every change to this repository is approved by the author first.
 
 ## Tech stack
 
