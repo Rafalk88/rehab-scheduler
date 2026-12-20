@@ -1,7 +1,7 @@
 # Rehab Scheduler – appointment system for outpatient rehabilitation
 ![Control panel - registration form,slot suggestions and room utilisation](./start-panel-1.9.1.png)
 
-> **Status:** active development · current version **1.10.7** · private project · source code and data are not published
+> **Status:** active development · current version **1.10.8** · private project · source code and data are not published
 
 A tool for centralised patient registration in an outpatient rehabilitation department.
 It replaces separate paper logbooks kept by each treatment room with a single point of registration:
@@ -67,13 +67,9 @@ Next stage: an analytical model in **Power BI / Power Query** on synthetic data
 
 Version numbers are preliminary and may shift as priorities change.
 
-### 1.10.8 – Fixes and patient slip polish
-- [ ] Official logo file, spacing and centring of the header, tax ID
-- [ ] No backups from read-only sessions
-- [ ] Guidebook: starting mid-cycle
+### 1.10.9 – Fixes after a week of measurements
+- [ ] Official logo file and tax ID on the patient slip
 - [ ] Slot proposals recalculated once after all procedure codes are entered (before/after measured)
-- [ ] Procedure entered by name ("mas…" → massage) as well as by code
-- [ ] More readable consultation date on the patient slip
 
 ### 1.11.0 – Patients under an assigned physiotherapist
 - [ ] "Outside schedule" registration with an assigned physiotherapist and first-visit time
@@ -119,11 +115,18 @@ Version numbers are preliminary and may shift as priorities change.
 - [x] 1.9 – Calculation performance
 - [x] 1.10 – Multi-year operation
 - [x] 1.10.7 – Performance measurements and file diagnostics
+- [x] 1.10.8 – Procedure entry by name, patient slip polish
 
 ## Changelog
 
 Versioning follows [Semantic Versioning](https://semver.org): MAJOR – breaking changes to the workbook structure,
 MINOR – new features or substantial internal improvements, PATCH – fixes and small adjustments.
+
+### 1.10.8 – 2026-12-20
+- **Added:** a procedure can be entered by a fragment of its name (e.g. "mas") – one match inserts the code, several show a numbered pick list; the drop-down offers "name – code"; the cell always keeps only the code, and the conversion happens before slot proposals, so it adds no recalculation
+- **Changed:** patient slip – consultation date on two lines ("Mon 04.01.2027" / "9:00"), larger font, built without regional-format functions; larger gap under the logo, department block centred
+- **Fixed:** no automatic backups when the workbook is opened read-only (other users' sessions could rotate out the registrar's backups)
+- **Changed:** guidebook – starting mid-cycle and entering a procedure by name
 
 ### 1.10.7 – 2026-12-20
 - **Added:** performance log – how long the workbook's operations take (saving a patient, slot proposals, finding a date, archiving, settlement, room blocks, printing, backups, opening and saving the file); one row per event in a CSV file in a separate folder, buffered in memory and written on save, every 30 minutes and on close; no patient or staff data
