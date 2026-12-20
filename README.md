@@ -1,7 +1,7 @@
 # Rehab Scheduler – appointment system for outpatient rehabilitation
 ![Control panel - registration form,slot suggestions and room utilisation](./start-panel-1.9.1.png)
 
-> **Status:** active development · current version **1.10.6** · private project · source code and data are not published
+> **Status:** active development · current version **1.10.7** · private project · source code and data are not published
 
 A tool for centralised patient registration in an outpatient rehabilitation department.
 It replaces separate paper logbooks kept by each treatment room with a single point of registration:
@@ -39,12 +39,12 @@ An Excel workbook with VBA macros, **generated from Python code** (openpyxl) and
 | Archive | Moves settled cycles to an archive with their final status; records older than 12 months go to password-protected yearly files |
 | Calendar | Public holidays calculated automatically, clinic days off, room hours per weekday, cycle numbering by year (2027/01) |
 | Backups | Automatic copies on open, every 30 minutes when changed and on close, with rotation |
-| Guidebook | Built-in user guide: 21 chapters, goal → steps → expected result, clickable contents, printable with version and page numbers |
+| Guidebook | Built-in user guide: 22 chapters, goal → steps → expected result, clickable contents, printable with version and page numbers |
 | Safeguards | Sheet protection, "who and when" audit trail, overlap warnings, workbook/macro version check, synthetic data only outside the production environment |
 
 ## Scale (December 2026)
 
-- 24 worksheets, ~510k formulas, ~2,150 lines of VBA, capacity of 1,200 active patient records
+- 24 worksheets, ~510k formulas, ~2,500 lines of VBA, capacity of 1,200 active patient records
 - 8 treatment rooms + physiotherapy consultations, a catalogue of 65 ICD-9 procedures mapped to billing products
 - ~1,700–1,900 referrals per year (1,881 in 2025)
 
@@ -67,14 +67,21 @@ Next stage: an analytical model in **Power BI / Power Query** on synthetic data
 
 Version numbers are preliminary and may shift as priorities change.
 
-### 1.10.7 – Patient slip polish
+### 1.10.8 – Fixes and patient slip polish
 - [ ] Official logo file, spacing and centring of the header, tax ID
+- [ ] No backups from read-only sessions
 - [ ] Guidebook: starting mid-cycle
+- [ ] Slot proposals recalculated once after all procedure codes are entered (before/after measured)
+- [ ] Procedure entered by name ("mas…" → massage) as well as by code
+- [ ] More readable consultation date on the patient slip
 
 ### 1.11.0 – Patients under an assigned physiotherapist
 - [ ] "Outside schedule" registration with an assigned physiotherapist and first-visit time
 - [ ] Ten treatment dates generated from the start date, editable; no room slots or limits used
 - [ ] Physiotherapist's daily list; shown on room lists as "outside schedule"; counted in statistics
+- [ ] Notifications on the control panel (automatic and manual reminders, snooze / done)
+- [ ] Cover for an absent therapist – patients split evenly, printout per covering person
+- [ ] List of patients for the final physiotherapy visit
 
 ### 1.12.0 – Waiting list and scheduling rules
 - [ ] Patient category: entitled to out-of-order care / urgent / stable
@@ -111,11 +118,20 @@ Version numbers are preliminary and may shift as priorities change.
 - [x] 1.8 – Finding the nearest free treatment cycle
 - [x] 1.9 – Calculation performance
 - [x] 1.10 – Multi-year operation
+- [x] 1.10.7 – Performance measurements and file diagnostics
 
 ## Changelog
 
 Versioning follows [Semantic Versioning](https://semver.org): MAJOR – breaking changes to the workbook structure,
 MINOR – new features or substantial internal improvements, PATCH – fixes and small adjustments.
+
+### 1.10.7 – 2026-12-20
+- **Added:** performance log – how long the workbook's operations take (saving a patient, slot proposals, finding a date, archiving, settlement, room blocks, printing, backups, opening and saving the file); one row per event in a CSV file in a separate folder, buffered in memory and written on save, every 30 minutes and on close; no patient or staff data
+- **Added:** when a record is edited, the log notes how many times slot proposals were recalculated and whether a consultation (0021) was changed into treatments
+- **Added:** "File diagnostics" and "Show measurements" buttons in Settings; guidebook chapter on measurements and diagnostics
+- **Fixed:** when a consultation (0021) was changed into treatments, the reserved massage / group / whirlpool / manual therapy hour could be lost depending on the order in which codes were typed
+- **Performance:** the list of free consultation slots is written in one block instead of up to 344 single cell writes. Measured with the new log (patient with a consultation): consultation slot list 15.6 s → 0.3 s, slot proposals 17.5 s → 2.1 s, "Find a date" 24.4 s → 5.3 s, loading a record for editing 23.2 s → 6.2 s
+- **Baseline for the next releases:** opening the file ~15 s (of which the backup copy ~13 s), saving the file ~17 s, saving a patient ~10 s
 
 ### 1.10.6 – 2026-12-15
 - **Changed:** patient slip header simplified – logo and institution name, then department name, address and registration numbers centred, with clear spacing
