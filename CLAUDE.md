@@ -20,7 +20,7 @@ Excel/VBA tool for scheduling outpatient rehabilitation treatments (registration
 - Every delivered file gets a new version X.Y.Z: patch = fixes and cosmetics, minor = features or large internal changes, major = production release or breaking change. Stay on 1.x until production (2.0.0).
 - The version appears in file names (`Zapisy_rehabilitacja_X.Y.Z.xlsx`, `Makra_rehabilitacja_X.Y.Z.txt`), on the control panel, and in the macros (version check on open). The macro file ends with `' === KONIEC MAKR – wersja X.Y.Z ===`.
 - **Fixes during testing:** small fixes found while testing a delivered version in daily work (layout, bugs, awkward behaviour of what was just built) are not new issues. They get a fourth number (1.10.7.1, 1.10.7.2…); once the owner accepts the version, the changelog gets one entry for X.Y.Z covering all of them and the issue is closed. New ideas outside the scope still go through issues.
-- **Definition of done:** tested in daily work, changelog entry in README, guidebook updated, version number in the file name, the workbook and the macros. Close the release's issues with a reference to the version, only with consent.
+- **Definition of done:** tested in daily work, entry in CHANGELOG.md (newest first) and the "Latest release" section of the README replaced with it, guidebook updated, version number in the file name, the workbook and the macros. Close the release's issues with a reference to the version, only with consent.
 
 ## Privacy – non-negotiable
 
