@@ -1,7 +1,7 @@
 # Rehab Scheduler – appointment system for outpatient rehabilitation
 ![Control panel - registration form,slot suggestions and room utilisation](./start-panel-1.9.1.png)
 
-> **Status:** active development · current version **1.10.8** · private project · source code and data are not published
+> **Status:** active development · current version **1.10.9** · private project · source code and data are not published
 
 A tool for centralised patient registration in an outpatient rehabilitation department.
 It replaces separate paper logbooks kept by each treatment room with a single point of registration:
@@ -67,8 +67,7 @@ Next stage: an analytical model in **Power BI / Power Query** on synthetic data
 
 Version numbers are preliminary and may shift as priorities change.
 
-### 1.10.9 – Fixes after a week of measurements
-- [ ] Official logo file and tax ID on the patient slip
+### 1.10.10 – Fixes after a week of measurements
 - [ ] Slot proposals recalculated once after all procedure codes are entered (before/after measured)
 
 ### 1.11.0 – Patients under an assigned physiotherapist
@@ -116,11 +115,18 @@ Version numbers are preliminary and may shift as priorities change.
 - [x] 1.10 – Multi-year operation
 - [x] 1.10.7 – Performance measurements and file diagnostics
 - [x] 1.10.8 – Procedure entry by name, patient slip polish
+- [x] 1.10.9 – Tax ID on the patient slip, test patients for the development period
 
 ## Changelog
 
 Versioning follows [Semantic Versioning](https://semver.org): MAJOR – breaking changes to the workbook structure,
 MINOR – new features or substantial internal improvements, PATCH – fixes and small adjustments.
+
+### 1.10.9 – 2026-12-20
+- **Changed:** patient slip header – REGON and tax ID (NIP) on one line, the NFZ contract number on its own line below
+- **Added:** test patients for the development period – two reserved national IDs that cannot exist (month and day 00), one adult and one child; accepted by the form without duplicate or no-show warnings, otherwise behaving like normal patients; tagged "test" in the performance log; to be removed before 2.0.0
+- **Changed:** guidebook – clicking a chapter in the table of contents shows the chapter title at the top of the screen
+- **Fixed:** the version number in the performance log was read by Excel as a date (1.10.8 → 1.10.2008); it is now written as "v1.10.9", and "Show measurements" repairs older entries
 
 ### 1.10.8 – 2026-12-20
 - **Added:** a procedure can be entered by a fragment of its name (e.g. "mas") – one match inserts the code, several show a numbered pick list; the drop-down offers "name – code"; the cell always keeps only the code, and the conversion happens before slot proposals, so it adds no recalculation
