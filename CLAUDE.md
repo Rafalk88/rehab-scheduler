@@ -27,6 +27,7 @@ Excel/VBA tool for scheduling outpatient rehabilitation treatments (registration
 - Never commit real patient data, staff names, the institution's name, logo, addresses, phone numbers, contract values, internal forms or screenshots containing any of these.
 - Only synthetic data goes to the repository, the README and the portfolio. Keep issue texts generic (e.g. "hospital system", not product names of internal systems).
 - Measurements of the owner's own working time are private and never go to the repository.
+- Security details (how passwords and keys are stored, key versioning, hashing, folder permissions, lock files) never go to the repository, issues or comments – only a general mention that a security procedure exists. Details live in the maintainer's internal security procedure.
 
 ## Technical rules (Excel/VBA, Polish locale)
 
