@@ -57,6 +57,7 @@ An Excel workbook with VBA macros, **generated from Python code** (openpyxl) and
 - **Measure before and after** – performance changes are made only with a baseline from the built-in performance log and a measurement after the change; larger changes are rolled out in steps, each measured separately.
 - **Definition of done** – tested in daily work, entry in [CHANGELOG.md](CHANGELOG.md) and the latest release in this README, guidebook updated, version number in the file name, the workbook and the macros.
 - **Domain rules with a legal basis** – scheduling rules are checked against the Polish act on publicly funded health care services and NFZ guidance, and kept as written rules approved by the head of department.
+- **Methods in practice** – iterative and incremental development (Agile) with a Kanban-style backlog of GitHub issues scheduled by value and dependencies; Lean build–measure–learn with performance baselines before and after each change; user-centred design – rules and edge cases come from daily work at the registration desk and from the staff who will use each view; technical spikes before architectural decisions; semantic versioning, changelog and a definition of done for every release.
 - **AI-assisted development** – code, analyses and documentation are built with Claude (Anthropic) via the GitHub integration. Requirements, domain rules, decisions, testing in daily work and acceptance of every release are done by the author; every change to this repository is approved by the author first.
 
 ## Tech stack
