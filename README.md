@@ -67,6 +67,18 @@ An Excel workbook with VBA macros, **generated from Python code** (openpyxl) and
 Next stage: an analytical model in **Power BI / Power Query** on synthetic data
 (room utilisation, contract fulfilment, no-show rates, seasonality of registrations).
 
+## Design principles for 2.0
+
+Version 1.x taught one lesson above all: the workload was not caused by any single heavy operation, but by every operation paying for the whole system. Saving one patient marked most of ~512,000 formulas as dirty – the spreadsheet equivalent of keeping all state at the root of a component tree and re-rendering everything on every change. Version 2.0 applies the patterns modern front-end frameworks use to avoid that:
+
+- **Compute only what is needed, only when it is needed.** Saving a patient writes that patient's rows and nothing else; occupancy is computed when the occupancy view is opened.
+- **State lives outside the view.** All data is in a shared database file; Excel workbooks are views that hold no patient data.
+- **Render on demand.** Only the view on screen is loaded; others cost nothing until opened.
+- **Refresh only on change.** Change counters in the database tell an application whether anything changed since it last looked – a cheap check, like HTTP 304, instead of reloading.
+- **Batch writes.** Data is written to the sheet in one block, never cell by cell.
+- **Correctness before speed, both by design.** Short transactions, check-and-change in one statement, record versions and database-level integrity rules keep several users safe on one data file.
+- **Measured, not assumed.** Every operation has a performance budget (#18) and is measured before and after; background tasks are verified in the log.
+
 ## Planned releases
 
 Version numbers are preliminary and may shift as priorities change.
