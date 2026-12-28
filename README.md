@@ -74,6 +74,7 @@ Version 1.x taught one lesson above all: the workload was not caused by any sing
 - **Compute only what is needed, only when it is needed.** Saving a patient writes that patient's rows and nothing else; occupancy is computed when the occupancy view is opened.
 - **State lives outside the view.** All data is in a shared database file; Excel workbooks are views that hold no patient data.
 - **Render on demand.** Only the view on screen is loaded; others cost nothing until opened.
+- **Fetch only what is on screen.** Long lists are paginated in the database: the database filters and sorts, and the application receives only the record keys and then the details of the current page. The aim is not speed – at this scale the gain is small – but data minimisation (personal data of patients who are not on screen never leaves the database) and resistance to growth (a page costs the same with 60 records or 60,000). The database engine has no OFFSET clause, so paging uses a sorted key list with the record ID as the last sort key, which keeps the order stable when values tie.
 - **Refresh only on change.** Change counters in the database tell an application whether anything changed since it last looked – a cheap check, like HTTP 304, instead of reloading.
 - **Batch writes.** Data is written to the sheet in one block, never cell by cell.
 - **Correctness before speed, both by design.** Short transactions, check-and-change in one statement, record versions and database-level integrity rules keep several users safe on one data file.
