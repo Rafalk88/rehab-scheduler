@@ -5,6 +5,17 @@ MINOR – new features or substantial internal improvements, PATCH – fixes and
 
 Newest first.
 
+## 1.10.10 – 2026-12-30
+- **Added:** list of patients for the final physiotherapy visit – patients of a cycle who had a consultation, alphabetical, with a tick column; A4 printout (#27)
+- **Changed:** "Cancel / resignation" and "Complete / edit" buttons moved under "Save patient", reachable without scrolling (#35)
+- **Changed:** the children's group is decided by registration with one question before the first date search (age limit from the national ID, default 26); the answer is kept until the form is cleared or the ID changes; the group is no longer derived from a procedure code (#42)
+- **Changed:** performance log – time spent in dialogs is recorded in a separate "Okienka" column, so "Sekundy" shows processing time only; a log with the old header is set aside once and a new one started; the measurements viewer and guidebook cover the new column (#43)
+- **Changed:** the procedure pick list accepts the number from the list or the code; an invalid entry shows a message and asks again
+- **Fixed:** the 30-minute backup never ran in the Polish-language Excel – the timer named the workbook module by its English name; it is now addressed by the module's code name, which works in every language version
+- **Fixed:** dates stored as numbers (cells without a date format) were ignored in the room-block patient list and cycle end dates
+- **Fixed:** call list after a room block – dates shown as text (not as a number like 11.01), patients ordered by appointment time, list cleared when the block is cancelled
+- **Performance:** no change compared with 1.10.9.1, as planned for the last 1.x release. Processing time without dialogs (median), baseline for 2.0.0 (#18): saving a patient 1.5 s, finding a date 2.7 s, slot proposals 1.25 s, backup 2.0 s, opening the file 3–4 s
+
 ## 1.10.9 – 2026-12-20
 - **Changed:** patient slip header – REGON and tax ID (NIP) on one line, the NFZ contract number on its own line below
 - **Added:** test patients for the development period – two reserved national IDs that cannot exist (month and day 00), one adult and one child; accepted by the form without duplicate or no-show warnings, otherwise behaving like normal patients; tagged "test" in the performance log; to be removed before 2.0.0
